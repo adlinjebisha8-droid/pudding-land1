@@ -634,7 +634,8 @@ function buildWorld(){
  const parts=[],bubble=$('#bubble'),v3=new THREE.Vector3();let bubbleO=null,bubbleUntil=0,hearts=0;
  function burst(pos,n,big){for(let i=0;i<n&&parts.length<140;i++){const m=new THREE.Mesh(Math.random()<.65?heartG:starG,pM[i%4]),s=(big?.2:.14)+Math.random()*.1,a=Math.random()*6.28,sp=2+Math.random()*(big?4:2.5);m.position.copy(pos);m.scale.setScalar(s);scene.add(m);parts.push({m,s,life:1.3,v:new THREE.Vector3(Math.cos(a)*sp,3+Math.random()*3,Math.sin(a)*sp)})}}
  function say(o,t){bubble.textContent=t;bubble.classList.add('on');bubbleO=o;bubbleUntil=performance.now()+1800+t.length*45}
- function poke(o){const pud=o.kind==='pud',w=new THREE.Vector3();if(pud)o.amp=.05;else if(!o.jumping){o.jumping=true;o.vy=6.2}
+ function poke(o){const pud=o.kind==='pud',w=new THREE.Vector3();
+  if(!pud&&window.__puddingMarkCharacter)window.__puddingMarkCharacter(o.name);if(pud)o.amp=.05;else if(!o.jumping){o.jumping=true;o.vy=6.2}
   o.group.getWorldPosition(w);w.y+=pud?2:1.8;if(!pud)burst(w,7,false);chime(o.pitch);if(pud)setTimeout(()=>chime(o.pitch*1.5),110);
   say(o,o.name==='Surprise'?'You found something that was waiting just for you! 🎁':o.name==='Fun'?'Let’s see how much fun you can have here! 🎮':o.name==='Secret'?'Hey you! I have something to tell you...':o.name==='Memories'?'Come see my memories… ✨':o.msgs[o.mi=(o.mi+1)%o.msgs.length]);if(o.name==='Memories')setTimeout(()=>mem.enter(),1000);if(o.name==='Secret')setTimeout(()=>secret.open(),1000);if(o.name==='Fun')setTimeout(()=>fun.open(),1000);if(o.name==='Surprise')setTimeout(()=>mbox.open(),1000);const old=hearts;if(!pud){hearts+=1;$('#n').textContent=hearts}
   if(Math.floor(hearts/10)>Math.floor(old/10)){toast('Milestone! '+hearts+' hearts 💗');burst(w,30,true);setTimeout(()=>{chime(784);chime(988,.12)},150)}}
@@ -771,5 +772,148 @@ function buildWorld(){
 }
 })();
 </script>
+
+<style id="pudding-apology-styles">
+#pwa-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 34%,#ffe8f4d9,#24142cbd);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);perspective:1400px}
+#pwa-overlay.pwa-show{display:flex;animation:pwa-fade .35s ease both}
+@keyframes pwa-fade{from{opacity:0}to{opacity:1}}
+#pwa-card{position:relative;box-sizing:border-box;width:min(570px,100%);max-height:min(91vh,900px);overflow:auto;padding:22px 25px 25px;border:1px solid #fff;border-radius:30px;background:linear-gradient(145deg,#fffaff 0%,#ffeaf4 52%,#f5d7ed 100%);color:#67445f;box-shadow:0 34px 75px #170b2b80,0 10px 0 #d69ac1,inset 0 3px 10px #fff;animation:pwa-pop .85s cubic-bezier(.16,1.35,.35,1) both;scrollbar-width:thin}
+@keyframes pwa-pop{0%{opacity:0;transform:translateY(70px) rotateX(-28deg) scale(.55)}65%{opacity:1;transform:translateY(-9px) rotateX(5deg) scale(1.035)}100%{transform:translateY(0) rotateX(0) scale(1)}}
+.pwa-sparkles{text-align:center;color:#d889b8;letter-spacing:5px;font-size:16px;margin-bottom:4px;animation:pwa-glow 2.5s ease-in-out infinite alternate}
+@keyframes pwa-glow{to{filter:drop-shadow(0 0 8px #f29dcc);transform:translateY(-2px)}}
+.pwa-envelope{position:relative;width:82px;height:62px;margin:5px auto 13px;filter:drop-shadow(0 8px 6px #9c5e8133);animation:pwa-float 2.6s ease-in-out infinite}
+@keyframes pwa-float{50%{transform:translateY(-7px) rotate(2deg)}}
+.pwa-envelope-back{position:absolute;inset:7px 0 0;border-radius:8px;background:linear-gradient(145deg,#f6a9cd,#d978ad);box-shadow:0 5px 0 #bc6b9c}
+.pwa-envelope-paper{position:absolute;left:13px;top:-7px;width:56px;height:48px;border-radius:5px;background:#fffaf0;display:grid;place-items:center;font-size:27px;box-shadow:0 3px 7px #9b527d30;animation:pwa-paper 2.6s ease-in-out infinite}
+@keyframes pwa-paper{50%{transform:translateY(-5px)}}
+.pwa-envelope-flap{position:absolute;left:0;right:0;top:7px;margin:auto;width:0;height:0;border-left:41px solid transparent;border-right:41px solid transparent;border-top:33px solid #f8c5dd;filter:drop-shadow(0 2px 1px #c777a1)}
+.pwa-envelope-heart{position:absolute;left:0;right:0;top:23px;text-align:center;color:white;font-size:18px;text-shadow:0 1px 3px #b35c8b}
+.pwa-kicker{text-align:center;margin:0 0 5px;color:#b16c96;font:700 12px system-ui,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+#pwa-card h2{margin:0 0 14px;text-align:center;color:#9b527d;font:800 clamp(23px,5vw,31px)/1.2 system-ui,sans-serif}
+.pwa-letter{padding:17px 19px;border:1px solid #fff;border-radius:18px;background:linear-gradient(145deg,#fffefa,#fff2f8);box-shadow:0 6px 0 #edc4dc,0 12px 22px #a66b8b18,inset 0 1px 4px white;font:500 15px/1.62 system-ui,sans-serif;color:#6f4a65}
+.pwa-letter p{margin:0 0 12px}.pwa-letter p:last-child{margin-bottom:0}
+.pwa-question{text-align:center;font-size:18px;font-weight:700;padding:25px 18px}
+#pwa-next,#pwa-close{display:block;width:100%;margin:19px auto 0;padding:14px 18px;border:1px solid #fff9;border-radius:17px;background:linear-gradient(145deg,#f2a9d0,#d86da9 65%,#c65b99);color:white;font:800 15px system-ui,sans-serif;box-shadow:0 6px 0 #a84980,0 12px 22px #9d4c8050,inset 0 2px 5px #fff8;cursor:pointer;transition:transform .18s}
+#pwa-next:hover,#pwa-close:hover{transform:translateY(-2px)}
+@media(max-width:480px){#pwa-card{padding:17px 15px 19px;border-radius:24px;max-height:93vh}.pwa-letter{padding:14px;font-size:14px}}
+</style>
+<style id="pudding-feedback-styles">
+#pwf-overlay{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 35%,#f9d9ec99,#26152bba);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#pwf-overlay.pwf-show{display:flex;animation:pwf-fade .25s ease both}
+@keyframes pwf-fade{from{opacity:0}to{opacity:1}}
+#pwf-card{position:relative;width:min(520px,100%);max-height:min(90vh,850px);overflow:auto;border:1px solid #fff9;border-radius:28px;padding:24px;background:linear-gradient(145deg,#fffaff 0%,#ffe9f4 48%,#f7d5ed 100%);color:#633d5d;box-shadow:0 28px 70px #160b2870,0 8px 0 #d69ac1,inset 0 2px 8px white;transform:perspective(1000px) rotateX(1deg);scrollbar-width:thin}
+#pwf-card:before{content:'✦  ✧  ♡  ✧  ✦';display:block;text-align:center;color:#d88ab8;letter-spacing:9px;font-size:18px;margin:0 0 7px}
+#pwf-close{position:sticky;float:right;top:0;margin:-8px -8px 0 0;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#9b5b85;font-size:22px;box-shadow:0 4px 10px #8b527333;cursor:pointer}
+#pwf-card h2{margin:2px 30px 4px;text-align:center;font:800 clamp(24px,5vw,31px)/1.15 system-ui,sans-serif;color:#9b527d}
+#pwf-sub{text-align:center;margin:0 0 17px;color:#9b6b8a;font:500 13px system-ui,sans-serif}
+.pwf-section{margin:12px 0;padding:14px;border:1px solid #fff;border-radius:19px;background:linear-gradient(145deg,#fffefa,#fff1f8);box-shadow:0 5px 0 #edc4dc,0 10px 20px #a66b8b18,inset 0 1px 4px white}
+.pwf-head{display:flex;gap:9px;align-items:center;margin:0 0 9px;font:800 15px system-ui,sans-serif;color:#81486e}
+.pwf-num{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:linear-gradient(145deg,#f7cde4,#eaa7ce);color:#fff;box-shadow:0 3px 0 #d68bb5}
+.pwf-help{margin:-3px 0 9px;font:500 12px system-ui,sans-serif;color:#a07894}
+.pwf-input{box-sizing:border-box;width:100%;min-height:74px;resize:vertical;border:1px solid #efd1e2;border-radius:13px;padding:11px 12px;background:#fff;color:#64465c;font:500 13px/1.5 system-ui,sans-serif;outline:none;box-shadow:inset 0 2px 4px #8d5d7410}
+.pwf-input:focus{border-color:#d98bb7;box-shadow:0 0 0 3px #eeb9d766}
+#pwf-stars,#pwf-emojis{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pwf-star{border:0;background:transparent;padding:2px;color:#d7b6c9;font-size:30px;line-height:1;cursor:pointer;filter:drop-shadow(0 2px 1px #a76e8a33)}
+.pwf-star.pwf-selected{color:#f0b84f}
+.pwf-emoji{width:42px;height:42px;border:1px solid #f0d4e4;border-radius:14px;background:#fff;font-size:23px;cursor:pointer;box-shadow:0 3px 0 #e9c5da;transition:transform .15s,border .15s}
+.pwf-emoji.pwf-selected{border:2px solid #d77eae;background:#fff0f8;transform:translateY(-3px) scale(1.06);box-shadow:0 5px 0 #d99abc}
+#pwf-send{display:block;width:100%;margin-top:16px;padding:15px 18px;border:1px solid #fff9;border-radius:17px;background:linear-gradient(145deg,#f2a9d0,#d86da9 65%,#c65b99);color:white;font:800 15px system-ui,sans-serif;letter-spacing:.2px;box-shadow:0 6px 0 #a84980,0 12px 22px #9d4c8050,inset 0 2px 5px #fff8;cursor:pointer;transition:transform .18s}
+#pwf-send:hover{transform:translateY(-2px)}
+#pwf-note{text-align:center;margin:10px 0 0;font:500 11px system-ui,sans-serif;color:#a47791}
+@media(max-width:480px){#pwf-card{padding:17px 14px;border-radius:23px;max-height:92vh}.pwf-section{padding:12px}}
+</style>
+<div id="pwa-overlay" aria-hidden="true">
+ <section id="pwa-card" role="dialog" aria-modal="true" aria-labelledby="pwa-title">
+  <div class="pwa-sparkles" aria-hidden="true">✦　♡　✧　♡　✦</div>
+  <div class="pwa-envelope" aria-hidden="true"><div class="pwa-envelope-back"></div><div class="pwa-envelope-paper">💌</div><div class="pwa-envelope-flap"></div><div class="pwa-envelope-heart">♡</div></div>
+  <div id="pwa-apology-page">
+   <p class="pwa-kicker">A little note before you go</p>
+   <h2 id="pwa-title">Before you leave, Jeroo… ❤️</h2>
+   <div class="pwa-letter">
+    <p>There's something I really want to tell you.</p>
+    <p>I know I made a mistake, and I don't want to pretend it didn't happen. I'm genuinely sorry if I hurt you or made you feel bad.</p>
+    <p>That was not my intention. I'm sorry if that made you feel bad, okay?</p>
+    <p>I'm not expecting you to forget anything immediately. I just want you to know that I understand my mistake, and I will try my best not to repeat it.</p>
+    <p>You mean a lot to me, and I really hope you can forgive me someday. ❤️</p>
+   </div>
+   <button id="pwa-next" type="button">There's one more thing… 🥺</button>
+  </div>
+  <div id="pwa-question-page" hidden>
+   <p class="pwa-kicker">Okay, one tiny question…</p>
+   <h2>Nothing serious ra. 😊</h2>
+   <div class="pwa-letter pwa-question"><p>Can you send me that Kanyakumari pic?</p><p>That's all. 🥹❤️</p></div>
+   <button id="pwa-close" type="button">Close the letter 💌</button>
+  </div>
+ </section>
+</div>
+<div id="pwf-overlay" role="presentation" aria-hidden="true">
+ <section id="pwf-card" role="dialog" aria-modal="true" aria-labelledby="pwf-title">
+  <button id="pwf-close" type="button" aria-label="Close feedback">×</button>
+  <h2 id="pwf-title">A little something for me? 🥹</h2>
+  <p id="pwf-sub">Your thoughts mean a lot. Thank you for exploring Pudding Land! ♡</p>
+  <div class="pwf-section">
+   <div class="pwf-head"><span class="pwf-num">01</span> Share your thoughts 💭</div>
+   <p class="pwf-help">What did you think about the website?</p>
+   <textarea class="pwf-input" id="pwf-thoughts" maxlength="1500" placeholder="Tell me your favourite part, what made you smile..."></textarea>
+  </div>
+  <div class="pwf-section">
+   <div class="pwf-head"><span class="pwf-num">02</span> Rate the experience ⭐</div>
+   <p class="pwf-help">Choose a rating out of 5 and an emoji.</p>
+   <div id="pwf-stars" aria-label="Rating out of five">
+    <button class="pwf-star" type="button" data-rating="1" aria-label="1 star">★</button><button class="pwf-star" type="button" data-rating="2" aria-label="2 stars">★</button><button class="pwf-star" type="button" data-rating="3" aria-label="3 stars">★</button><button class="pwf-star" type="button" data-rating="4" aria-label="4 stars">★</button><button class="pwf-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+   </div>
+   <div style="height:12px"></div>
+   <div id="pwf-emojis" aria-label="Choose an emoji">
+    <button class="pwf-emoji" type="button" data-emoji="😍" aria-label="Love it">😍</button><button class="pwf-emoji" type="button" data-emoji="🥰" aria-label="Adorable">🥰</button><button class="pwf-emoji" type="button" data-emoji="😊" aria-label="Happy">😊</button><button class="pwf-emoji" type="button" data-emoji="🥹" aria-label="Touched">🥹</button><button class="pwf-emoji" type="button" data-emoji="😂" aria-label="Funny">😂</button>
+   </div>
+  </div>
+  <div class="pwf-section">
+   <div class="pwf-head"><span class="pwf-num">03</span> A personal message 💌</div>
+   <p class="pwf-help">Anything else you want to tell me...</p>
+   <textarea class="pwf-input" id="pwf-personal" maxlength="1500" placeholder="Write me a little message here..."></textarea>
+  </div>
+  <button id="pwf-send" type="button">Send everything to WhatsApp 💗</button>
+  <p id="pwf-note">WhatsApp will open with your message ready. Just press Send. ♡</p>
+ </section>
+</div>
+<script id="pudding-feedback-script">
+(()=>{
+ const overlay=document.getElementById('pwf-overlay'),close=document.getElementById('pwf-close'),send=document.getElementById('pwf-send');
+ if(!overlay||!close||!send)return;
+ let rating=0,emoji='',apologyShown=false,feedbackShown=false;
+ const stars=[...document.querySelectorAll('.pwf-star')],emojis=[...document.querySelectorAll('.pwf-emoji')];
+ function showFeedback(){if(feedbackShown)return;feedbackShown=true;overlay.classList.add('pwf-show');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus()}
+ function hideFeedback(){overlay.classList.remove('pwf-show');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';document.getElementById('bFriends')?.focus()}
+ const apology=document.getElementById('pwa-overlay'),apologyPage=document.getElementById('pwa-apology-page'),questionPage=document.getElementById('pwa-question-page');
+ function showApology(){if(apologyShown||!apology)return;apologyShown=true;apology.classList.add('pwa-show');apology.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('pwa-next').focus()}
+ function closeApology(){apology.classList.remove('pwa-show');apology.setAttribute('aria-hidden','true');document.body.style.overflow='';showFeedback()}
+ document.getElementById('pwa-next').addEventListener('click',()=>{apologyPage.hidden=true;questionPage.hidden=false;document.getElementById('pwa-close').focus()});
+ document.getElementById('pwa-close').addEventListener('click',closeApology);
+ close.addEventListener('click',hideFeedback);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)hideFeedback()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&apology&&apology.classList.contains('pwa-show')){if(!questionPage.hidden)closeApology();return}if(e.key==='Escape'&&overlay.classList.contains('pwf-show'))hideFeedback()});
+ stars.forEach(b=>b.addEventListener('click',()=>{rating=Number(b.dataset.rating);stars.forEach(x=>x.classList.toggle('pwf-selected',Number(x.dataset.rating)<=rating))}));
+ emojis.forEach(b=>b.addEventListener('click',()=>{emoji=b.dataset.emoji;emojis.forEach(x=>x.classList.toggle('pwf-selected',x===b))}));
+ send.addEventListener('click',()=>{
+  const thoughts=document.getElementById('pwf-thoughts').value.trim();
+  const personal=document.getElementById('pwf-personal').value.trim();
+  if(!thoughts&&!rating&&!emoji&&!personal){document.getElementById('pwf-thoughts').focus();return}
+  const message=['💌 PUDDING LAND — FEEDBACK','', 'Website thoughts: '+(thoughts||'Not provided'), 'Rating: '+(rating?rating+'/5 stars':'Not selected'), 'Emoji: '+(emoji||'Not selected'), 'Personal message: '+(personal||'Not provided'), '', 'Sent with love ♡'].join('\n');
+  window.open('https://wa.me/918270805710?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+ });
+ const required=new Set(['Memories','Secret','Fun','Surprise']),visited=new Set();
+ const ids=['mem','sec','fun','box'];
+ function tryReveal(){
+  if(apologyShown||visited.size!==required.size)return;
+  const app=document.getElementById('app');
+  const allClosed=ids.every(id=>{const el=document.getElementById(id);return !el||el.hidden});
+  if(app&&!app.hidden&&allClosed)showApology();
+ }
+ window.__puddingMarkCharacter=name=>{if(required.has(name)){visited.add(name);setTimeout(tryReveal,1800)}};
+ const observer=new MutationObserver(tryReveal);
+ ids.concat(['app']).forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el,{attributes:true,attributeFilter:['hidden']})});
+})();
+</script>
+
 </body>
 </html>
