@@ -914,11 +914,11 @@ function buildWorld(){
    const id=record.target.id;
    if(!ids.includes(id))continue;
    // hidden removed = section opened; hidden added = section closed.
-   if(record.oldValue===null){
-    if(opened.has(id))closed.add(id);
-   }else{
+   if(record.oldValue!==null){
     opened.add(id);
     closed.delete(id);
+   }else if(opened.has(id)){
+    closed.add(id);
    }
   }
   tryReveal();
