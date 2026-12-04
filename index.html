@@ -901,17 +901,32 @@ function buildWorld(){
   const message=['💌 PUDDING LAND — FEEDBACK','', 'Website thoughts: '+(thoughts||'Not provided'), 'Rating: '+(rating?rating+'/5 stars':'Not selected'), 'Emoji: '+(emoji||'Not selected'), 'Personal message: '+(personal||'Not provided'), '', 'Sent with love ♡'].join('\n');
   window.open('https://wa.me/918270805710?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
  });
- const required=new Set(['Memories','Secret','Fun','Surprise']),visited=new Set();
+ // Reveal the apology only after each of the four character sections has opened and then closed.
  const ids=['mem','sec','fun','box'];
+ const opened=new Set(),closed=new Set();
  function tryReveal(){
-  if(apologyShown||visited.size!==required.size)return;
   const app=document.getElementById('app');
-  const allClosed=ids.every(id=>{const el=document.getElementById(id);return !el||el.hidden});
-  if(app&&!app.hidden&&allClosed)showApology();
+  if(apologyShown||opened.size!==ids.length||closed.size!==ids.length||!app||app.hidden)return;
+  showApology();
  }
- window.__puddingMarkCharacter=name=>{if(required.has(name)){visited.add(name);setTimeout(tryReveal,1800)}};
- const observer=new MutationObserver(tryReveal);
- ids.concat(['app']).forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el,{attributes:true,attributeFilter:['hidden']})});
+ const observer=new MutationObserver(records=>{
+  for(const record of records){
+   const id=record.target.id;
+   if(!ids.includes(id))continue;
+   // hidden removed = section opened; hidden added = section closed.
+   if(record.oldValue===null){
+    if(opened.has(id))closed.add(id);
+   }else{
+    opened.add(id);
+    closed.delete(id);
+   }
+  }
+  tryReveal();
+ });
+ ids.forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)observer.observe(el,{attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
+ });
 })();
 </script>
 
