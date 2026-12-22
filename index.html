@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pudding Land · a little letter for you</title>
+<title>Jeroo · Somewhere Among the Stars</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -212,23 +212,120 @@ body{height:100%;margin:0;background:var(--bg1);color:var(--ink);font-family:'Ba
 @media (max-width:560px){.brand,.t{display:none}.btn{padding:.5rem .85rem;font-size:1.1rem}#panel{left:8px;right:8px;width:auto;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:45%}}
 @media (prefers-reduced-motion:reduce){.ln{animation:none;opacity:1}.paper,.deco,.enter{animation:none}}
 </style>
+
+<style id="jeroo-universe-redesign">
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--space:#080b1b;--space2:#10142b;--gold:#f3d6a0;--lav:#b8a8f5;--white:#f8f5ff}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--space)}
+#letter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:28px 18px;background:radial-gradient(ellipse at 50% 48%,#25234b 0%,#11152d 37%,#080b1b 78%);color:var(--white);isolation:isolate}
+#letter:before,#letter:after{content:"";position:absolute;inset:-30%;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 73% 12%,#f3d6a0 98%,transparent),radial-gradient(1px 1px at 38% 64%,#fff 98%,transparent),radial-gradient(1px 1px at 86% 73%,#c8c2ff 98%,transparent),radial-gradient(2px 2px at 18% 84%,#fff 98%,transparent);background-size:290px 260px;opacity:.65;animation:universe-drift 55s linear infinite}
+#letter:after{transform:scale(1.3);opacity:.25;animation-duration:90s;animation-direction:reverse}
+@keyframes universe-drift{to{transform:translate3d(3%, -2%,0) rotate(5deg)}}
+.portal-kicker{position:absolute;top:calc(12% + env(safe-area-inset-top,0px));font:600 10px 'DM Sans',sans-serif;letter-spacing:.34em;color:#c8b9ed;text-align:center}
+#ienv{position:relative;left:auto;top:auto;width:min(220px,55vw);aspect-ratio:1;transform:none;margin:0 auto 20px;z-index:2;display:grid;place-items:center;cursor:pointer;animation:portal-hover 5s ease-in-out infinite}
+@keyframes portal-hover{50%{transform:translateY(-10px)}}
+#ienv .portal-orbit{position:absolute;inset:8%;border:1px solid #b7a6ef80;border-radius:50%;transform:rotate(-24deg) scaleY(.42);box-shadow:0 0 24px #9c85ff30}
+#ienv .portal-orbit-two{inset:-4%;transform:rotate(58deg) scaleY(.38);border-color:#f3d6a077}
+#ienv .portal-sphere{width:54%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff9e7 0 3%,#d8c8ff 13%,#8b78d1 34%,#433a7d 62%,#171a3d 78%);box-shadow:inset -18px -16px 28px #080b1b99,inset 8px 8px 18px #fff8,0 0 28px #b49cff80,0 0 90px #8e7bff55}
+#ienv .portal-sphere span{font-size:2.3rem;color:#fff5d8;text-shadow:0 0 20px white}
+#ienv .portal-spark{position:absolute;right:10%;top:13%;font-size:2rem;color:#f4dba8;text-shadow:0 0 20px #f4dba8;animation:spark-turn 5s linear infinite}
+@keyframes spark-turn{to{transform:rotate(360deg)}}
+#ihint{position:relative;left:auto;right:auto;top:auto;transform:none;margin:12px 0 0;color:#d9d3f4;font:500 12px 'DM Sans',sans-serif;letter-spacing:.08em;animation:none;z-index:2}
+#ienv.open .portal-sphere{animation:portal-open .9s ease forwards}
+@keyframes portal-open{50%{transform:scale(1.2);filter:brightness(1.7)}100%{transform:scale(.05);opacity:0}}
+#ienv.away{position:absolute;left:50%;top:42%;width:min(220px,55vw);transform:translate(-50%,-50%) scale(.2);opacity:0}
+#paper.paper{position:relative;margin:0 auto;width:min(560px,100%);padding:clamp(24px,5vw,42px);border:1px solid #c5b5f255;border-radius:28px;background:linear-gradient(145deg,#171b38ed,#11152beF);color:#f8f5ff;box-shadow:0 28px 90px #03040d99,inset 0 1px #ffffff22;font:400 15px/1.7 'DM Sans',sans-serif;text-align:center;transform:none;animation:portal-card-in .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes portal-card-in{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+#paper.paper:before{display:none}
+#paper .ln{margin:0 0 12px;opacity:0;animation:up .7s ease forwards;animation-delay:calc(var(--i)*.22s + .15s)}
+#paper .portal-eyebrow{font:600 10px 'DM Sans',sans-serif;letter-spacing:.3em;color:#c7b7ee}
+#paper .to{font:600 clamp(38px,8vw,58px)/1.08 'Playfair Display',serif;color:#f4dfb7;letter-spacing:-.03em;margin:8px 0 18px}
+#paper .portal-copy{font:400 clamp(14px,2.7vw,17px)/1.8 'DM Sans',sans-serif;color:#eeeaf9}
+#paper .portal-copy-muted{font-size:13px;color:#bcb7d5}
+#paper .enter{display:inline-flex;align-items:center;gap:14px;margin:0 auto;padding:14px 22px;border:1px solid #f2d9a077;border-radius:999px;background:linear-gradient(135deg,#e6c995,#b89be9);color:#17142a;font:700 13px 'DM Sans',sans-serif;letter-spacing:.02em;box-shadow:0 10px 30px #c2a6ef33;animation:none}
+#paper .enter:hover{transform:translateY(-3px);box-shadow:0 16px 36px #c2a6ef55}
+#paper .enter span{font-size:18px}
+#app{background:radial-gradient(ellipse at 50% 0%,#20264c,#080b1b 76%)}
+#nav{font-family:'DM Sans',sans-serif;background:#12172bd9;border:1px solid #c8b8ed33;color:#f8f5ff;box-shadow:0 10px 40px #03040d66}
+#nav .btn{font-size:12px;color:#eeeaf9}
+#nav .btn:hover,#nav .btn[aria-pressed=true]{background:#c1a9f633}
+#nav .brand{font:600 12px 'DM Sans',sans-serif;letter-spacing:.08em;color:#f3d6a0}
+#bar .pill{background:#11162bd9;color:#e9e4f7;border:1px solid #c8b8ed33;font:500 11px 'DM Sans',sans-serif}
+#panel{background:#12172bf2;color:#f8f5ff;border:1px solid #c8b8ed33}
+#panel .card:hover{background:#c1a9f622}
+#panel .hi{background:#b69de7;color:#17142a}
+#universe-map,#finale-screen{position:fixed;inset:0;z-index:30;overflow:hidden;color:#f8f5ff;background:radial-gradient(ellipse at 50% 45%,#26234d 0%,#11152d 43%,#080b1b 100%);font-family:'DM Sans',sans-serif}
+#universe-map:not([hidden]),#finale-screen:not([hidden]){display:grid}
+#universe-map:before,#finale-screen:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 10% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 73% 12%,#f3d6a0 98%,transparent),radial-gradient(1px 1px at 38% 64%,#fff 98%,transparent),radial-gradient(1px 1px at 86% 73%,#c8c2ff 98%,transparent);background-size:240px 220px;opacity:.65;animation:universe-drift 65s linear infinite}
+.universe-head{position:relative;z-index:2;text-align:center;padding:calc(28px + env(safe-area-inset-top,0px)) 18px 0}
+.universe-overline{font-size:9px;letter-spacing:.34em;color:#c5b5e9}
+.universe-head h1{font:500 clamp(28px,6vw,48px)/1.15 'Playfair Display',serif;letter-spacing:-.025em;margin:10px 0 6px;color:#f5e8cb}
+.universe-head p{font-size:12px;color:#c9c4df;margin:0}
+.orbit-stage{position:relative;z-index:1;width:min(760px,100vw);height:min(58vh,540px);min-height:340px;margin:0 auto;align-self:center;display:grid;place-items:center;perspective:1000px}
+.orbit-track{position:absolute;width:min(82vw,520px);height:min(82vw,520px);max-height:100%;border:1px solid #b9a7e733;border-radius:50%;transform:rotateX(68deg) rotateZ(-15deg);box-shadow:0 0 50px #9b85e414,inset 0 0 40px #9b85e410}
+.orbit-track.track-two{width:min(62vw,390px);height:min(62vw,390px);transform:rotateX(68deg) rotateZ(40deg);border-color:#f3d6a033}
+.orbit-core{position:absolute;width:94px;height:94px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 24%,#fff4d5,#f3d6a0 20%,#c08a6d 48%,#60476c 75%,#15162d 100%);box-shadow:0 0 30px #f3d6a077,0 0 100px #bca0ff44,inset -14px -12px 22px #080b1b99;animation:core-breathe 4s ease-in-out infinite}
+.orbit-core span{font-size:30px;filter:drop-shadow(0 0 10px white)}
+@keyframes core-breathe{50%{transform:scale(1.07);box-shadow:0 0 42px #f3d6a099,0 0 120px #bca0ff66}}
+.planet{position:absolute;width:116px;min-height:118px;padding:0;border:0;background:none;color:#f8f5ff;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transform-style:preserve-3d;transition:transform .25s,filter .25s}
+.planet:hover{transform:translateY(-7px) scale(1.06);filter:brightness(1.2)}
+.planet-visual{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:25px;box-shadow:inset -12px -12px 20px #080b1b88,inset 7px 7px 15px #ffffff55,0 10px 30px #03040d88,0 0 24px var(--glow)}
+.planet-visual:after{content:"";position:absolute;inset:-10px;border:1px solid var(--glow);border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg);opacity:.65}
+.planet-name{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 2px 12px #050611}
+.planet-note{font-size:9px;color:#c4bfdc;letter-spacing:.02em}
+.planet-memory{left:10%;top:12%;--glow:#f2a9c8}.planet-memory .planet-visual{background:radial-gradient(circle at 30% 25%,#ffe6f2,#e78fb8 38%,#6e3c72 80%)}
+.planet-secret{right:10%;top:12%;--glow:#b9a5f5}.planet-secret .planet-visual{background:radial-gradient(circle at 30% 25%,#f1e9ff,#a18be6 42%,#3c3478 82%)}
+.planet-fun{left:10%;bottom:8%;--glow:#f3d6a0}.planet-fun .planet-visual{background:radial-gradient(circle at 30% 25%,#fff1c9,#e6ae66 40%,#7b4a43 82%)}
+.planet-surprise{right:10%;bottom:8%;--glow:#8fd6dc}.planet-surprise .planet-visual{background:radial-gradient(circle at 30% 25%,#e5ffff,#79c7d1 40%,#27516f 82%)}
+.planet-final{left:50%;top:50%;width:100px;min-height:95px;transform:translate(-50%,-50%);z-index:3}
+.planet-final:hover{transform:translate(-50%,-56%) scale(1.08)}
+.planet-final .planet-visual{width:58px;height:58px;background:radial-gradient(circle at 30% 25%,#fff9e6,#f3d6a0 34%,#9c6c91 70%,#30294d 100%)}
+.universe-footer{position:relative;z-index:2;text-align:center;padding:0 18px calc(22px + env(safe-area-inset-bottom,0px))}
+.universe-footer p{margin:0 0 12px;color:#c4bfdc;font-size:11px}
+.universe-footer button,.finale-back{border:1px solid #f3d6a077;border-radius:999px;background:#e9d3a8;color:#17142a;padding:11px 19px;font:700 11px 'DM Sans',sans-serif;letter-spacing:.08em;cursor:pointer}
+#finale-screen{place-items:center;padding:28px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 40%,#34305e 0%,#171a37 42%,#080b1b 100%)}
+.finale-card{position:relative;z-index:2;width:min(610px,100%);box-sizing:border-box;padding:clamp(24px,5vw,48px);border:1px solid #d4c2ef44;border-radius:28px;background:linear-gradient(145deg,#1b2040ed,#11152bed);box-shadow:0 30px 100px #02030b99,inset 0 1px #ffffff20;text-align:center;animation:finale-rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes finale-rise{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.finale-star{font-size:32px;color:#f3d6a0;text-shadow:0 0 28px #f3d6a0aa;animation:core-breathe 4s ease-in-out infinite}
+.finale-kicker{margin:12px 0 8px;color:#c4b4e8;font-size:9px;letter-spacing:.3em}
+.finale-card h2{margin:0 0 20px;color:#f5e8cb;font:500 clamp(30px,6vw,46px)/1.15 'Playfair Display',serif}
+.finale-card p{margin:0 auto 13px;max-width:490px;color:#e1dced;font:400 13px/1.85 'DM Sans',sans-serif}
+.finale-signoff{margin:22px 0!important;color:#f3d6a0!important;font:500 20px 'Playfair Display',serif!important}
+.finale-back{margin-top:10px}
+@media(max-width:560px){
+ .universe-head{padding-top:calc(22px + env(safe-area-inset-top,0px))}
+ .universe-head h1{font-size:30px}.universe-head p{font-size:10px}
+ .orbit-stage{height:53vh;min-height:310px}
+ .planet{width:92px;min-height:100px;gap:6px}.planet-visual{width:60px;height:60px;font-size:21px}
+ .planet-name{font-size:8px}.planet-note{font-size:8px}
+ .planet-memory{left:2%;top:10%}.planet-secret{right:2%;top:10%}
+ .planet-fun{left:2%;bottom:5%}.planet-surprise{right:2%;bottom:5%}
+ .planet-final{left:50%;top:50%;width:82px;min-height:80px}
+ .planet-final .planet-visual{width:50px;height:50px}
+ .orbit-track{width:88vw;height:88vw}.orbit-track.track-two{width:68vw;height:68vw}
+ .universe-footer{padding-bottom:calc(15px + env(safe-area-inset-bottom,0px))}
+ #nav{gap:0}.brand{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){#letter:before,#letter:after,#ienv,.portal-spark,.orbit-core,.finale-star{animation:none!important}.planet{transition:none}}
+</style>
 </head>
 <body>
-<main id="letter">
-  <span class="deco" style="left:6%;top:10%">🌸</span><span class="deco" style="right:8%;top:16%;animation-delay:-2s">✨</span>
-  <span class="deco" style="left:10%;bottom:12%;animation-delay:-4s">☁️</span><span class="deco" style="right:6%;bottom:14%;animation-delay:-1s">💗</span>
-  <div id="ienv" role="button" tabindex="0" aria-label="Open the letter"><div class="e-back"></div><div class="e-paper"></div><div class="e-front"></div><div class="e-face"><i></i><i></i><b></b><b></b><u></u></div><div class="e-flap"></div><div class="e-seal">💗</div></div>
-  <p id="ihint">Tap to open the letter 💌</p>
+<main id="letter" aria-label="A universe made for Jeroo">
+  <div class="portal-stars" aria-hidden="true"></div>
+  <div class="portal-kicker">A PRIVATE LITTLE UNIVERSE</div>
+  <div id="ienv" role="button" tabindex="0" aria-label="Open the star portal">
+    <div class="portal-orbit portal-orbit-one"></div>
+    <div class="portal-orbit portal-orbit-two"></div>
+    <div class="portal-sphere"><span>✦</span></div>
+    <div class="portal-spark">✧</div>
+  </div>
+  <p id="ihint">Touch the little star to begin</p>
   <article class="paper" id="paper" hidden>
-    <p class="ln to" style="--i:0">Eda ! ❤️</p>
-    <p class="ln" style="--i:1">I made this website especially for u.</p>
-    <p class="ln" style="--i:2">I’m not really sure how to explain what this website is all about, so here’s what I want u to do. Just open it, okay....?</p>
-    <p class="ln" style="--i:3">When u first enter, you’ll see a main character on the screen. u’ll understand what I’m talking about as soon as u see it. I want u to click on that character. u might have to click it a couple of times, so just give it a try!</p>
-    <p class="ln" style="--i:4">After that, It’ll guide u through a little introduction explaining what u need to do next. u’ll get a better idea of how everything works.</p>
-    <p class="ln" style="--i:5">So, here’s the thing: this entire website was created to show our friendship. I put a lot of thought and effort into making this for u. So, take ur time, explore everything properly, and don’t skip any of the options, okay....?</p>
-    <p class="ln" style="--i:6">And finally, before u leave, don’t forget to tell me what you think about it. Give me your honest feedback, okay....?</p>
-    <p class="ln sig" style="--i:7">Enjoy exploring, Jero❤️.....</p>
-    <p class="ln" style="--i:8;margin:0"><button class="enter" id="enter">Enter the Main Event ✨</button></p>
+    <p class="ln portal-eyebrow" style="--i:0">A PLACE IN THE STARS</p>
+    <p class="ln to" style="--i:1">For Jeroo.</p>
+    <p class="ln portal-copy" style="--i:2">Not a letter. Not just a website.<br>A little universe made from the moments, laughter and kindness I’m grateful for.</p>
+    <p class="ln portal-copy portal-copy-muted" style="--i:3">Take your time. There are a few worlds waiting for you.</p>
+    <p class="ln" style="--i:4;margin:1.5rem 0 0"><button class="enter" id="enter">Step into the universe <span>↗</span></button></p>
   </article>
 </main>
 
@@ -237,7 +334,7 @@ body{height:100%;margin:0;background:var(--bg1);color:var(--ink);font-family:'Ba
   <div id="nogl" hidden><p>Your browser couldn’t start 3D graphics. Try a recent Chrome, Safari or Firefox.</p></div>
   <nav id="nav" class="pill" aria-label="Pudding Land menu">
     <span class="brand">🍮 Pudding Land</span>
-    <button class="btn" id="bFriends" aria-pressed="false">🧸<span class="t"> Friends</span></button>
+    <button class="btn" id="bUniverse">✧<span class="t"> Universe</span></button><button class="btn" id="bFriends" aria-pressed="false">🧸<span class="t"> Friends</span></button>
     <button class="btn" id="bMood" aria-label="Change mood">🎨<span class="t"> Mood</span></button>
     <button class="btn" id="bMusic" aria-pressed="false" aria-label="Toggle music">🎵<span class="t"> Music</span></button>
     <button class="btn" id="bBack" aria-label="Back to the letter">💌<span class="t"> Letter</span></button>
@@ -274,6 +371,36 @@ body{height:100%;margin:0;background:var(--bg1);color:var(--ink);font-family:'Ba
     <div id='keys' hidden></div>
     <article id='boxCard' aria-live='polite'></article>
   </div>
+  <section id="universe-map" hidden aria-label="Jeroo's universe">
+    <header class="universe-head">
+      <div class="universe-overline">THE JEROO CONSTELLATION · EST. WITH LOVE</div>
+      <h1>Somewhere among the stars.</h1>
+      <p>Four little worlds. A thousand tiny reasons to be grateful.</p>
+    </header>
+    <div class="orbit-stage">
+      <div class="orbit-track"></div><div class="orbit-track track-two"></div>
+      <div class="orbit-core"><span>✦</span></div>
+      <button class="planet planet-memory" data-world="0"><span class="planet-visual">◌</span><span class="planet-name">Memory orbit</span><span class="planet-note">Moments worth keeping</span></button>
+      <button class="planet planet-secret" data-world="1"><span class="planet-visual">✉</span><span class="planet-name">The quiet room</span><span class="planet-note">A few things unsaid</span></button>
+      <button class="planet planet-fun" data-world="2"><span class="planet-visual">✧</span><span class="planet-name">Playground</span><span class="planet-note">For the silly side</span></button>
+      <button class="planet planet-surprise" data-world="3"><span class="planet-visual">◇</span><span class="planet-name">Mystery vault</span><span class="planet-note">Something is waiting</span></button>
+      <button class="planet planet-final" data-world="finale"><span class="planet-visual">★</span><span class="planet-name">The last star</span></button>
+    </div>
+    <footer class="universe-footer"><p>Choose a world. Stay as long as you like.</p><button id="universe-close" type="button">RETURN TO THE ISLAND</button></footer>
+  </section>
+  <section id="finale-screen" hidden aria-label="A message for Jeroo">
+    <article class="finale-card">
+      <div class="finale-star">✦</div>
+      <div class="finale-kicker">A NOTE FROM MY LITTLE CORNER OF THE UNIVERSE</div>
+      <h2>Thank you for being here.</h2>
+      <p>Some people become part of your days without even trying. You became one of those people.</p>
+      <p>Thank you for every conversation, every laugh, every random moment, and every bit of care you have shown me. You made ordinary days feel a little brighter, and I don't think you realise how much that means.</p>
+      <p>I don't know how often life will let us meet, or how things will look as time moves forward. But when I go back to my usual days, I know I'll miss our talks, our silly moments, and simply having you around.</p>
+      <p>Whatever changes, I'm genuinely grateful our paths crossed. This friendship has given me something I hadn't experienced quite like this before.</p>
+      <p class="finale-signoff">You'll always have a little place in my universe. ♡</p>
+      <button class="finale-back" id="finale-back" type="button">BACK TO THE STARS</button>
+    </article>
+  </section>
   <div id="bubble"></div>
   <div id="toast" class="pill" role="status"></div>
 </div>
@@ -320,7 +447,7 @@ let busy=false;
 function swap(x,y,mid){if(busy)return;busy=true;wipe.style.setProperty('--x',x+'px');wipe.style.setProperty('--y',y+'px');wipe.classList.remove('out');wipe.classList.add('go');
  setTimeout(()=>{mid();wipe.classList.add('out')},780);setTimeout(()=>{wipe.classList.remove('go','out');busy=false},1550)}
 $('#enter').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();chime(659);setTimeout(()=>chime(988),120);
- swap(r.left+r.width/2,r.top+r.height/2,()=>{letter.hidden=true;app.hidden=false;if(!world)world=buildWorld();if(world)world.start();else $('#nogl').hidden=false})});
+ swap(r.left+r.width/2,r.top+r.height/2,()=>{letter.hidden=true;app.hidden=false;if(!world)world=buildWorld();if(world)world.start();else $('#nogl').hidden=false;$('#universe-map').hidden=false})});
 $('#bBack').addEventListener('click',()=>swap(innerWidth/2,innerHeight/2,()=>{world&&world.stop();app.hidden=true;letter.hidden=false;letter.scrollTop=0;resetLetter();$('#panel').classList.remove('open')}));
 const ienv=$('#ienv'),ihint=$('#ihint');
 const openLetter=()=>{if(ienv.classList.contains('open'))return;chime(659);setTimeout(()=>chime(988,.1,.3),150);ienv.classList.add('open');ihint.hidden=true;
@@ -335,6 +462,10 @@ const P=$('#panel');
 P.innerHTML='<h2>Meet the friends</h2>'+DATA.map((d,i)=>`<div class="card"><span class="em">${d.e}</span><div><b>${d.n}</b><small>${d.t}</small></div><button class="hi" data-i="${i}">Say hi</button></div>`).join('')+'<button class="btn reset" id="bReset">↺ Reset view</button>';
 P.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&world)world.hi(+b.dataset.i);if(e.target.id==='bReset'&&world)world.reset()});
 $('#bFriends').addEventListener('click',e=>{const o=P.classList.toggle('open');e.currentTarget.setAttribute('aria-pressed',o)});
+ $('#bUniverse').addEventListener('click',()=>{$('#finale-screen').hidden=true;$('#universe-map').hidden=false;P.classList.remove('open')});
+ $('#universe-close').addEventListener('click',()=>{$('#universe-map').hidden=true});
+ $('#universe-map').addEventListener('click',e=>{const p=e.target.closest('[data-world]');if(!p)return;const w=p.dataset.world;$('#universe-map').hidden=true;if(w==='finale'){$('#finale-screen').hidden=false}else if(world){world.hi(Number(w))}});
+ $('#finale-back').addEventListener('click',()=>{$('#finale-screen').hidden=true;$('#universe-map').hidden=false});
 $('#bMood').addEventListener('click',()=>{if(world){toast('Mood: '+world.mood());chime(698)}});
 const secret=(()=>{const sec=$('#sec'),env=$('#env'),card=$('#secCard'),box=$('#secLines'),more=$('#secMore'),fin=$('#secFinal'),pop=$('#secPop'),hint=$('#secHint');let T=[],was=false,decor=false,stage=0;
  const LINES=['Hey Jerooo! ❤️','Honestly, I never thought we would become this close frnds..','From the very first day I met u, something about the way u treated me stood out. Especially during those first two days, the way u interacted with me and the care u showed genuinely impressed me.','I don’t know how to explain it, but ur care felt different. It was so open, genuine, and effortless. u know almost everything about me now — my past, my experiences, and the things I’ve been through since childhood. And honestly, I haven’t really experienced this kind of genuine care before.','Maybe that’s why I got attached to u a little faster than I expected. I don’t know. I can’t really explain it.','I also don’t know whether this closeness and attachment will always remain the same as time goes by. But there’s one thing I really want to say.','Please stay the way u are, okay..? I know I probably shouldn’t say that because life changes, and things don’t always stay the same. But I’m saying it anyway.','This friendship has given me an experience I’ve never really had before, and I’m genuinely grateful for that.','I don’t know what else to say right now. Maybe I’ll find the right words later, when I have more to share.','For now, just enjoy the website, explore everything, and have a lovely time! ❤️','But before u go.....'];
